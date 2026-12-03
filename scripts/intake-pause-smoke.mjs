@@ -55,6 +55,7 @@ check('homepage shows at-capacity notice', index.includes('PMHNP Billing is not 
 check('homepage preserves current-client boundary', index.includes('Existing client work and previously accepted engagements continue'));
 check('homepage does not promise reopening date', index.includes('does not reserve a place or guarantee a reopening date'));
 check('form keeps canonical Formspree endpoint', index.includes('action="https://formspree.io/f/xkorlzor"') && index.includes('method="POST"'));
+check('form removes silent-discard honeypot false-positive path', !index.includes('name="_gotcha"') && !index.includes('id="company-website"'));
 check('form keeps required email recipient field', /name="email"[^>]*required/.test(index));
 check('form is minimized to business contact fields', !/name="phone"/.test(index) && !/name="services"/.test(index) && !/name="message"/.test(index));
 check('form preserves no-PHI warning', index.includes('Please do not include patient information or protected health information'));
